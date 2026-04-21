@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفخامة | Al-Fakhama - مخاوير خليجية فاخرة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <div class="logo">
+            <h1 class="logo-text">الفخامة<span class="en-logo">Al-Fakhama</span></h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#collection">المجموعة</a></li>
+            <li><a href="#about">القصة</a></li>
+        </ul>
+        <div class="cart-icon" onclick="toggleCart()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <div class="cart-count" id="cart-count">0</div>
+        </div>
+    </nav>
+
+    <!-- Cart Modal -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items will be injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span id="cart-total-price">0 درهم</span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="checkout()">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <header id="home" class="hero">
+        <div class="hero-bg" style="background-image: url('assets/alfakhama_photography_1776722244142.png');"></div>
+        <div class="hero-content fade-in">
+            <h2 class="hero-title">حيث يلتقي الماضي بالمستقبل</h2>
+            <p class="hero-subtitle">أصالة المخور الخليجي بروح العصر</p>
+            <button class="btn btn-primary">تسوقي الآن</button>
+        </div>
+    </header>
+
+    <section id="collection" class="section">
+        <div class="section-header">
+            <h3 class="section-title">تشكيلة الحداثة</h3>
+            <p class="section-desc">مخاوير صُممت بعناية لتناسب المرأة العصرية</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" id="search-input" class="search-input" placeholder="ابحث عن مخور..."
+                oninput="filterProducts()">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </div>
+
+        <div class="grid" id="products-grid">
+            <!-- Products will be injected here dynamically by script.js -->
+        </div>
+    </section>
+
+    <section id="about" class="section bg-light">
+        <div class="about-grid">
+            <div class="about-content reveal">
+                <h3 class="section-title" id="about-title">تجربة تغليف تليق بك</h3>
+                <p class="about-text" id="about-text">كل قطعة من "الفخامة" تأتيكم في صندوق فاخر بلون الأخضر المريمي، مع
+                    ورق حريري منقوش بنمط الزري العصري، ولمسة عطرية تخلد الذكرى.</p>
+                <button class="btn btn-outline">تعرفي أكثر</button>
+            </div>
+            <div class="about-image reveal">
+                <img src="assets/alfakhama_packaging_1776722212985.png" alt="تغليف الفخامة" id="about-image">
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>الفخامة</h2>
+                <p>Modern Minimalism. Khaleeji Heritage.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">سياسة الاسترجاع</a>
+                <a href="#">العناية بالمنتج</a>
+                <a href="#" id="footer-contact">تواصل معنا</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 الفخامة. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Quick View Modal -->
+    <div class="overlay" id="quickview-overlay" onclick="closeQuickView()"></div>
+    <div class="quickview-modal" id="quickview-modal">
+        <span class="close-quickview" onclick="closeQuickView()">&times;</span>
+        <div class="quickview-content">
+            <div class="quickview-image" id="qv-image"></div>
+            <div class="quickview-details">
+                <h3 id="qv-title">اسم المنتج</h3>
+                <p class="qv-price" id="qv-price">0 درهم</p>
+                <p class="qv-desc" id="qv-desc">تفاصيل المنتج غير متوفرة.</p>
+                <div class="product-options">
+                    <span class="options-label">المقاس:</span>
+                    <div class="size-selector" id="qv-sizes">
+                        <!-- Sizes injected here -->
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-full" id="qv-add-btn">أضف إلى السلة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" id="floating-whatsapp" class="floating-whatsapp" target="_blank" style="display: none;">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+            <path d="M16 2a13.9 13.9 0 0 0-11.8 21.3L2 30l6.9-2.2A13.9 13.9 0 1 0 16 2z" fill="#25D366" />
+            <path
+                d="M22.5 19.8c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2s-1 1.1-1.2 1.4c-.2.2-.4.3-.8.1-.4-.2-1.5-.5-2.8-1.7-1-1-1.7-2.1-1.9-2.5-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.3-.4.4-.6.1-.3 0-.5-.1-.7-.2-.4-1-2.3-1.3-3.1-.3-.8-.6-.7-.8-.7h-.7c-.3 0-.7.1-1 .4-.4.4-1.4 1.4-1.4 3.4s1.4 3.9 1.6 4.2c.2.2 2.8 4.3 6.9 6 1 .4 1.8.6 2.4.8.9.3 1.8.3 2.5.2.8-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.8-.5z"
+                fill="#FFF" />
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

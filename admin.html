@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | الفخامة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 100px auto 50px;
+            padding: 3rem;
+            background: var(--white);
+            border-radius: 16px;
+            border: 1px solid rgba(11, 32, 70, 0.05);
+            box-shadow: 0 20px 50px rgba(11, 32, 70, 0.08);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(197, 160, 89, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .admin-title {
+            color: var(--royal-blue);
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--royal-blue);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-pearl);
+            border: 1px solid rgba(11, 32, 70, 0.1);
+            color: var(--text-main);
+            border-radius: 8px;
+            font-family: var(--font-ar);
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.1);
+        }
+
+        .product-list {
+            margin-top: 4rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            color: var(--text-main);
+        }
+
+        th,
+        td {
+            padding: 1.2rem;
+            text-align: right;
+            border-bottom: 1px solid rgba(11, 32, 70, 0.05);
+        }
+
+        th {
+            color: var(--gold-accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .admin-thumbnail {
+            width: 50px;
+            height: 50px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: #ff4d4d;
+            border: 1px solid #ff4d4d;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn-danger:hover {
+            background: #ff4d4d;
+            color: white;
+        }
+
+        .image-preview-box {
+            width: 100%;
+            height: 250px;
+            border: 2px dashed rgba(11, 32, 70, 0.2);
+            border-radius: 12px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: var(--text-muted);
+            background-color: var(--bg-pearl);
+        }
+
+        /* Tabs Styles */
+        .admin-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid rgba(11, 32, 70, 0.1);
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font-ar);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--royal-blue);
+            color: var(--gold-accent);
+            box-shadow: 0 4px 15px rgba(11, 32, 70, 0.2);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(11, 32, 70, 0.05);
+            color: var(--royal-blue);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <div class="logo">
+            <h1 class="logo-text">الفخامة<span class="en-logo">Admin Panel</span></h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">العودة للمتجر</a></li>
+        </ul>
+    </nav>
+
+    <div class="admin-container">
+
+        <!-- Tabs Navigation -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTab('tab-products')">إدارة المنتجات</button>
+            <button class="tab-btn" onclick="switchTab('tab-hero')">واجهة المتجر</button>
+            <button class="tab-btn" onclick="switchTab('tab-about')">قسم القصة</button>
+        </div>
+
+        <!-- Tab 1: Products -->
+        <div class="tab-content active" id="tab-products">
+            <div class="admin-header">
+                <h2 class="admin-title">إضافة منتج جديد</h2>
+            </div>
+
+            <form id="add-product-form">
+                <div class="form-group">
+                    <label>اسم المخور</label>
+                    <input type="text" id="p-name" class="form-control" required placeholder="مثال: مخور العود الملكي">
+                </div>
+
+                <div class="form-group">
+                    <label>السعر (درهم)</label>
+                    <input type="text" id="p-price" class="form-control" required placeholder="مثال: 1,500">
+                </div>
+
+                <div class="form-group">
+                    <label>المقاسات المتوفرة (مفصولة بفاصلة)</label>
+                    <input type="text" id="p-sizes" class="form-control" value="S, M, L, XL" required>
+                </div>
+
+                <div class="form-group">
+                    <label>وصف المنتج (Product Description)</label>
+                    <textarea id="p-desc" class="form-control" rows="3"
+                        placeholder="أدخل تفاصيل المخور ونوع القماش..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>صورة المنتج</label>
+                    <input type="file" id="p-image" class="form-control" accept="image/*" required>
+                    <div id="image-preview" class="image-preview-box">
+                        معاينة الصورة
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+            </form>
+
+            <div class="product-list">
+                <div class="admin-header">
+                    <h2 class="admin-title">المنتجات الحالية</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>الاسم</th>
+                            <th>السعر</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-product-table">
+                        <!-- Products will be listed here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab 2: Hero Settings -->
+        <div class="tab-content" id="tab-hero">
+            <div class="admin-header">
+                <h2 class="admin-title">إعدادات واجهة المتجر</h2>
+            </div>
+
+            <form id="hero-settings-form">
+                <div class="form-group">
+                    <label>العنوان الرئيسي (Hero Title)</label>
+                    <input type="text" id="h-title" class="form-control" placeholder="مثال: حيث يلتقي الماضي بالمستقبل">
+                </div>
+
+                <div class="form-group">
+                    <label>النص الفرعي (Hero Subtitle)</label>
+                    <input type="text" id="h-subtitle" class="form-control"
+                        placeholder="مثال: أصالة المخور الخليجي بروح العصر">
+                </div>
+
+                <div class="form-group">
+                    <label>صورة الغلاف الرئيسية (التي تظهر أولاً في المتجر)</label>
+                    <input type="file" id="h-image" class="form-control" accept="image/*">
+                    <div id="hero-preview" class="image-preview-box" style="height: 150px;">
+                        معاينة صورة الغلاف
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>رقم التواصل (هاتف)</label>
+                    <input type="text" id="store-phone" class="form-control" placeholder="مثال: 971501234567">
+                </div>
+
+                <div class="form-group">
+                    <label>رقم الواتساب للطلبات (مع الرمز الدولي بدون +)</label>
+                    <input type="text" id="store-whatsapp" class="form-control" placeholder="مثال: 971501234567">
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-light) 100%); color: var(--royal-blue); margin-top: 1rem;">حفظ
+                    إعدادات الواجهة</button>
+            </form>
+        </div>
+
+        <!-- Tab 3: About Settings -->
+        <div class="tab-content" id="tab-about">
+            <div class="admin-header">
+                <h2 class="admin-title">إعدادات قسم القصة (About)</h2>
+            </div>
+
+            <form id="about-settings-form">
+                <div class="form-group">
+                    <label>عنوان قسم القصة</label>
+                    <input type="text" id="a-title" class="form-control" placeholder="مثال: تجربة تغليف تليق بك">
+                </div>
+
+                <div class="form-group">
+                    <label>نص القصة</label>
+                    <textarea id="a-text" class="form-control" rows="5"
+                        placeholder="أدخل النص التعريفي بقصة المتجر..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>صورة قسم القصة</label>
+                    <input type="file" id="a-image" class="form-control" accept="image/*">
+                    <div id="about-preview" class="image-preview-box" style="height: 250px;">
+                        معاينة صورة القصة
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-light) 100%); color: var(--royal-blue); margin-top: 1rem;">حفظ
+                    إعدادات القصة</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Remove active from all tabs and buttons
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            // Add active to selected tab and button
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Data Variables
+        let products = JSON.parse(localStorage.getItem('alfakhama_products')) || [];
+        let base64Image = '';
+        let base64HeroImage = localStorage.getItem('alfakhama_hero_image') || '';
+        let base64AboutImage = localStorage.getItem('alfakhama_about_image') || '';
+
+        let storePhone = localStorage.getItem('alfakhama_phone') || '';
+        let storeWhatsapp = localStorage.getItem('alfakhama_whatsapp') || '';
+        let storeHeroTitle = localStorage.getItem('alfakhama_hero_title') || '';
+        let storeHeroSubtitle = localStorage.getItem('alfakhama_hero_subtitle') || '';
+        let storeAboutTitle = localStorage.getItem('alfakhama_about_title') || '';
+        let storeAboutText = localStorage.getItem('alfakhama_about_text') || '';
+
+        // Load existing settings into inputs
+        document.getElementById('store-phone').value = storePhone;
+        document.getElementById('store-whatsapp').value = storeWhatsapp;
+        document.getElementById('h-title').value = storeHeroTitle;
+        document.getElementById('h-subtitle').value = storeHeroSubtitle;
+        document.getElementById('a-title').value = storeAboutTitle;
+        document.getElementById('a-text').value = storeAboutText;
+
+        if (base64HeroImage) {
+            const hPreview = document.getElementById('hero-preview');
+            hPreview.style.backgroundImage = `url(${base64HeroImage})`;
+            hPreview.innerText = '';
+        }
+
+        if (base64AboutImage) {
+            const aPreview = document.getElementById('about-preview');
+            aPreview.style.backgroundImage = `url(${base64AboutImage})`;
+            aPreview.innerText = '';
+        }
+
+        // Handle Hero Image Preview
+        document.getElementById('h-image').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    base64HeroImage = event.target.result;
+                    const preview = document.getElementById('hero-preview');
+                    preview.style.backgroundImage = `url(${base64HeroImage})`;
+                    preview.innerText = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Handle About Image Preview
+        document.getElementById('a-image').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    base64AboutImage = event.target.result;
+                    const preview = document.getElementById('about-preview');
+                    preview.style.backgroundImage = `url(${base64AboutImage})`;
+                    preview.innerText = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Save Settings (Hero Image & Contact Info)
+        document.getElementById('hero-settings-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const phoneVal = document.getElementById('store-phone').value;
+            const whatsappVal = document.getElementById('store-whatsapp').value;
+            const heroTitleVal = document.getElementById('h-title').value;
+            const heroSubtitleVal = document.getElementById('h-subtitle').value;
+
+            localStorage.setItem('alfakhama_phone', phoneVal);
+            localStorage.setItem('alfakhama_whatsapp', whatsappVal);
+            localStorage.setItem('alfakhama_hero_title', heroTitleVal);
+            localStorage.setItem('alfakhama_hero_subtitle', heroSubtitleVal);
+
+            if (base64HeroImage) {
+                localStorage.setItem('alfakhama_hero_image', base64HeroImage);
+            }
+
+            alert('تم تحديث إعدادات الواجهة بنجاح!');
+        });
+
+        // Save About Settings
+        document.getElementById('about-settings-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const aboutTitleVal = document.getElementById('a-title').value;
+            const aboutTextVal = document.getElementById('a-text').value;
+
+            localStorage.setItem('alfakhama_about_title', aboutTitleVal);
+            localStorage.setItem('alfakhama_about_text', aboutTextVal);
+
+            if (base64AboutImage) {
+                localStorage.setItem('alfakhama_about_image', base64AboutImage);
+            }
+
+            alert('تم تحديث قسم القصة بنجاح!');
+        });
+
+        // Handle Product Image Preview and Convert to Base64
+        document.getElementById('p-image').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    base64Image = event.target.result;
+                    const preview = document.getElementById('image-preview');
+                    preview.style.backgroundImage = `url(${base64Image})`;
+                    preview.innerText = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Add Product
+        document.getElementById('add-product-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('p-name').value;
+            const price = document.getElementById('p-price').value;
+            const sizesStr = document.getElementById('p-sizes').value;
+            const desc = document.getElementById('p-desc').value;
+
+            const sizes = sizesStr.split(',').map(s => s.trim()).filter(s => s);
+
+            const newProduct = {
+                id: Date.now().toString(),
+                name,
+                price,
+                sizes,
+                desc,
+                image: base64Image
+            };
+
+            products.unshift(newProduct); // Add to top of list
+            localStorage.setItem('alfakhama_products', JSON.stringify(products));
+
+            alert('تمت إضافة المنتج بنجاح!');
+            this.reset();
+            document.getElementById('image-preview').style.backgroundImage = 'none';
+            document.getElementById('image-preview').innerText = 'معاينة الصورة';
+            base64Image = '';
+
+            renderTable();
+        });
+
+        function deleteProduct(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('alfakhama_products', JSON.stringify(products));
+                renderTable();
+            }
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('admin-product-table');
+            tbody.innerHTML = '';
+
+            products.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><div class="admin-thumbnail" style="background-image: url('${p.image}')"></div></td>
+                    <td>${p.name}</td>
+                    <td>${p.price} درهم</td>
+                    <td><button class="btn-danger" onclick="deleteProduct('${p.id}')">حذف</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Init
+        renderTable();
+    </script>
+</body>
+
+</html>
